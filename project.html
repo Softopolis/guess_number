@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guess the Number</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@200..800&family=Heebo:wght@100..900&family=Satisfy&family=Varela+Round&display=swap" rel="stylesheet">
+</head>
+ <style>
+    body{
+        display: flex;
+        flex-direction: column;
+        align-items: center; 
+    }
+    .main{
+      display: flex;
+      flex-direction: column;
+      background-color: white;
+      height: auto;
+      width: 800px;
+      border: 3px solid black;
+      align-items: center;
+
+     }
+     .main>h1{
+
+    color: red;
+    font: normal normal 900 35px/40px Heebo;
+     }
+     .internal2{
+        display: flex;
+        flex-direction: row;
+        margin-bottom: 10px;
+     }
+     .internal2>button{
+       display: inline-block;
+  margin-top: 0.5rem;
+  background: orange;
+  color: white;
+  padding: 0.5rem 1rem;
+  text-decoration: none;
+  border-radius: 30px;
+ margin: 3px;
+     }
+     .result{
+        display: flex;
+      flex-direction: column;
+      background-color: white;
+      height: auto;
+      width: 800px;
+      border: 3px solid black;
+      align-items: center;
+      text-align: center;
+      justify-content: center;
+      
+      
+     }
+     .result>button{
+        display: inline-block;
+  margin-top: 0.5rem;
+  background: orange;
+  color: white;
+  padding: 0.5rem 1rem;
+  text-decoration: none;
+  border-radius: 30px;
+ margin: 3px;
+     }
+
+     @media all and (max-width:500px){
+        body{
+            display: flex;
+            flex-direction: column;
+           justify-content: center;
+           align-items: center;
+           text-align: center;
+            /* background-color: green; */
+            margin: 0px;
+           
+             /* align-items: center; */
+            
+        }
+        .main{
+            display: flex;
+            flex-direction: column;
+            width: auto;
+            align-items:start;
+            text-align: center;
+            align-content: center;
+            margin: 0;
+            padding: 0;
+        }
+        .main>h1{
+            margin: 2px;
+
+            font-size: 30px;
+            /* text-align: center; */
+        }
+        .main >.internal>.attemps, h2{
+          margin: 0px;  
+          font-size: 25px;
+
+        }
+        
+        .internal{
+            text-align: center;
+            background-color: orange;
+            width: 500px;
+        }
+
+        .internal2{
+            align-items: center;
+            background-color: green;
+            display: flex;
+            flex-direction: column;
+            text-align: center;
+            align-items: center;
+            justify-content: center;
+            width:490px;
+            height: 89px;
+        }
+        .main>.internal2>input,button{
+            width: 250px;
+            margin-left: 3px;
+        }
+        /* answer */
+        .result{
+            display: flex;
+            flex-direction: column;
+            width:460px;
+            border:0px;
+            align-items: center;
+            text-align: center;
+            justify-content: center;
+            
+        }
+
+     }
+
+
+ </style>
+
+<body>
+    <div class="main">
+         <h1>Guess the number</h1>
+        <div class="internal">
+            <!-- You have 5 attemps to guess number(1-10) -->
+            <h2 class="attemps" id="attemps">
+                <!-- You have 5 attemps to guess number(1-10) -->
+            </h2>
+            <h2>Your guess:</h2>
+        </div>
+        <div class="internal2">
+            
+            <input type="number" class="number" id="number" placeholder="input number">
+            <button id="start" onclick="start()">Check</button>
+        </div>
+        <div class="result" style="display: none;" id="result">
+          <p class="result1" id="answer">
+             
+          </p>
+          <button id="try_again" style="display:none;" onclick="clean()">Try again</button>
+        
+        </div>
+    </div>
+
+    <script>
+       let result = Math.floor(Math.random()* 10 +1);
+       let attemp=5;
+       let array=[];
+       let textoAttemp=document.getElementById("attemps");
+       let parrafo=document.getElementById("result1");
+       let resultado=document.getElementById("result");
+       let re=document.getElementById("answer");
+       let tryAgain =document.getElementById("try_again");
+       let btn_start=document.getElementById("start"); 
+       let op= 0;
+       let found=false;
+       let opBTN=document.getElementById("number");
+       attemps.innerText=`You have ${attemp} attemps to guess number(1-10)`;
+       re.innerHTML="";
+       re.innerText=""; 
+       //    textoAttemp.innerText=attemp;
+       console.log(result); 
+       
+       function clean(){
+        //   console.log(` SABRETOOTH  re value ${re.value}`  );
+          
+          resultado.style.display="none";
+          tryAgain.style.display="none";
+          tryAgain.style.display="none";
+          re.innerText="";
+          re.innerHTML="";
+          
+          btn_start.disabled=false;
+          opBTN.disabled=false;
+          opBTN.value="";
+          attemp=6;
+          found=false;
+          
+          console.log(`re: ${re.value} -`);
+          result = Math.floor(Math.random()* 10 +1);//get a new random value between 1 to 10.
+          alert("-----------START A NEW GAME-------------");
+        //   start();
+       }
+       function start(){
+        //   alert("************STARTING******STARTING ");
+           
+           console.log(`<<<<<<<<<< ateemp:${attemp}- the number is${result}`);
+            
+           opBTN=document.getElementById("number");
+           op=opBTN.value;
+           let texto="";
+           console.log(`********OP = ${op}- ${op>0} - found ${found} - attemp: ${attemp}`);
+           op=Math.floor(op);
+           attemps.innerText=`You have ${attemp} attemps to guess number(1-10)`;
+           
+           if(op>0 && op<=10){
+              
+              attemp--;
+              attemps.innerText=`You have ${attemp} attemps to guess number(1-10)`;
+              if(attemp>=0 && !(found)){
+                 resultado.style.display="block";
+                 re.style.display="block";      
+
+                // console.log("entre "+op+" "+(op!=result));
+                 if(op!=result){
+                    
+                    // console.log(`TITANIA (op+1==result)${op} - ${(op+1==result)}` );
+                    if(op<result){
+                       if((op+1)==result){
+                        //  console.log("------TITANIA");
+                         texto=`<h3>${op} is small </h3><br>`;
+                       }else{
+                        //  console.log("------TITANIA");
+                         texto=`<h3>${op} is TOO small </h3><br>`;
+                       }
+
+                    }else{
+                        if(op>result){
+                          if(op-1==result){
+                              texto=`<h3>${op} is bigger </h3><br>`;     
+                          }else{
+                              texto=`<h3>${op} is too bigger </h3><br>`;
+                          }
+
+                        }
+                    }
+                    
+                   
+                 }else{
+                    //you found it
+                    texto=`<h3>Exactly! You won the game, the number is ${op} </h3><br>`;
+                    found=true;
+                 }             
+                
+                }/////////********////////
+
+                if(found){
+                    // console.log("LOBEZNO");
+                   texto=`<h3>Exactly! You won the game, the number is ${op} </h3><br>`;
+                //    btn_start.style.display="none";
+                   tryAgain.style.display="block";
+                   btn_start.disabled=true;
+                   opBTN.disabled=true;
+                   found=false;                                       
+                }else{
+                    
+                    if(attemp==0){
+                        // console.log("---CICLOPE---");
+                    texto=`<h3>You lost the game, the number was ${result} </h3><br>`;
+                    tryAgain.style.display="block";
+                    btn_start.disabled=true;
+                    opBTN.disabled=true;
+                     
+                    }
+                } 
+                    re.innerHTML+=re.innerHTML=texto;
+                    //  console.log(texto);
+                     texto="";         
+
+                    console.log(array);
+                                   
+           }else{
+             
+             op<=0 ?  alert("The number must be greather than 0"):alert("The number must be less than 11");
+               
+           }
+           
+            // CCERRRAR 
+            
+       }
+
+
+
+    </script>
+</body>
+</html>
